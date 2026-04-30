@@ -1,21 +1,11 @@
-version: "3.8"
-
-networks:
-  app_net:
-
+version: '3.8'
 services:
-  server:
-    build: ./server
+  appsec-app:
+    build:
+      context: ./source
+      dockerfile: Dockerfile
     ports:
       - "8000:8000"
-    networks:
-      - app_net
-    command: python app.py
-
-  client:
-    build: ./client
-    depends_on:
-      - server
-    networks:
-      - app_net
-    command: python client.py
+    environment:
+      - USER=appsec_student
+      - HOSTNAME=compose_node
